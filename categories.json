@@ -1,0 +1,33 @@
+[
+  {
+    "label": "Browser",
+    "keywords": ["browser", "web", "internet", "surf"],
+    "protocol": "https",
+    "exclude": ["internet explorer", "iexplore"]
+  },
+  {
+    "label": "Mail",
+    "keywords": ["mail", "email"],
+    "protocol": "mailto"
+  },
+  {
+    "label": "Editor",
+    "keywords": ["editor", "notes"],
+    "apps": ["code", "notepad", "notepad++", "sublime", "vim", "neovim", "cursor", "zed", "obsidian", "word"]
+  },
+  {
+    "label": "Terminal",
+    "keywords": ["terminal", "shell", "console"],
+    "apps": ["terminal", "powershell", "cmd", "prompt", "wsl", "ubuntu", "bash"]
+  },
+  {
+    "label": "Music",
+    "keywords": ["music", "audio", "player"],
+    "apps": ["spotify", "itunes", "vlc", "foobar2000", "musicbee", "winamp", "media"]
+  },
+  {
+    "label": "Chat",
+    "keywords": ["chat", "message", "messenger"],
+    "apps": ["discord", "slack", "teams", "telegram", "whatsapp", "signal", "zoom"]
+  }
+]

@@ -1,0 +1,3 @@
+{
+  "demote": ["documentation", "docs", "doc", "help", "readme", "release notes", "manual", "uninstall", "license", "licence", "samples", "sample", "website", "web site", "tutorial", "support", "reference", "changelog"]
+}
