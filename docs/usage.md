@@ -38,7 +38,7 @@ File search and clipboard history are switches in *Settings → Search*:
 
 ## Right-click actions
 
-Right-click a result for **Open**, **Run as administrator**, **Open file location**, **Copy path** and **Copy name**.
+Right-click a result for **Open**, **Run as administrator**, **Open file location**, **Copy path**, **Copy name** and, for apps, **Uninstall**.
 
 ## Keyboard reference
 

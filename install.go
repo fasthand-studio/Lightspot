@@ -34,7 +34,7 @@ func installedExe() string { return filepath.Join(installDir(), "Lightspot.exe")
 func desktopLnk() string   { return filepath.Join(os.Getenv("PUBLIC"), `Desktop\Lightspot.lnk`) }
 
 const (
-	appVersion = "1.0.0"
+	appVersion = "1.0.1"
 	uninstKey  = `HKLM\Software\Microsoft\Windows\CurrentVersion\Uninstall\Lightspot`
 )
 

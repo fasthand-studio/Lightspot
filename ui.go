@@ -513,6 +513,10 @@ func contextMenu(i int) {
 	if it.Tag == "App" || it.Tag == "File" || it.Tag == "Folder" {
 		sys(pAppendMenuW, m, 0, 5, wp("Copy name"))
 	}
+	if canUninstall(it) {
+		sys(pAppendMenuW, m, 0x800, 0, 0) // separator
+		sys(pAppendMenuW, m, 0, 6, wp("Uninstall"))
+	}
 	var pt point
 	sys(pGetCursorPos, ptr(unsafe.Pointer(&pt)))
 	menuOpen = true
@@ -536,6 +540,9 @@ func contextMenu(i int) {
 	case 5:
 		hide()
 		setClipboard(it.Title)
+	case 6:
+		hide()
+		uninstallApp(it)
 	}
 }
 

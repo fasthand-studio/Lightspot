@@ -45,7 +45,7 @@ It is built to stay out of your way:
 | **Run commands** | `> command` runs it. URLs and file paths (`C:\`, `~\`) open directly. |
 | **File search** | Optional indexing of Desktop, Documents, Downloads and folders you choose. |
 | **Window switcher & clipboard** | `win <name>` jumps to an open window; optional in-memory clipboard history that is never written to disk. |
-| **Right-click actions** | Open, Run as administrator, Open file location, Copy path, Copy name. |
+| **Right-click actions** | Open, Run as administrator, Open file location, Copy path, Copy name, Uninstall. |
 | **Global shortcut** | Alt + Space by default; record any combination. The **Win key** can be used on its own as an opt-in. |
 | **Settings app** | Raycast-style window with Shortcut, General, Appearance, Search and About sections. |
 | **Real installer** | Installs to Program Files, adds Start menu entry and *Apps & features* uninstall. |

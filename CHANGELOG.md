@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.0.1
+
+- Right-click an app result and choose **Uninstall**: Store apps are removed after a confirmation, classic apps run their own uninstaller (or open Settings > Installed apps if none is found)
+
 ## 1.0.0
 
 First release.
