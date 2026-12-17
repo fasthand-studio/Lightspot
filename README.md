@@ -105,4 +105,4 @@ Windows has no built-in launcher as fast as Spotlight. Lightspot is a lightweigh
 
 [MIT](LICENSE) © Fast Hand Studio
 
-Created by [Hasibul Hasan](mailto:hello@hasibulhasan.online) · hello@hasibulhasan.online
+Created by Hasibul Hasan · hello@hasibulhasan.online · Fast Hand Studio
