@@ -27,6 +27,7 @@ var (
 	instAuto    = true // always active after install, like a menu-bar launcher
 	instErr     string
 	instBusy    bool
+	instNote    string // shown under "Installing…" when the permission prompt is slow
 
 	pSHBrowseForFolderW   = shell32.NewProc("SHBrowseForFolderW")
 	pSHGetPathFromIDListW = shell32.NewProc("SHGetPathFromIDListW")
@@ -42,6 +43,7 @@ func runInstaller() {
 	installMode, setupMode, settingsMode = true, true, false
 	instPage = 0
 	show()
+	notTopmost() // a normal window: Windows' own prompts (permission, SmartScreen) must never end up behind it
 	var m msg
 	for sys(pGetMessageW, ptr(unsafe.Pointer(&m)), 0, 0, 0) != 0 {
 		sys(pTranslateMessage, ptr(unsafe.Pointer(&m)))
@@ -85,7 +87,8 @@ func browseFolder() {
 
 // startInstall asks for elevation and waits (off the UI thread) for the result file.
 func startInstall() {
-	instPage, instBusy, instErr = 4, true, ""
+	instPage, instBusy, instErr, instNote = 4, true, "", ""
+	notTopmost()
 	cfg.Done = true // the choices made in this wizard are the first-run setup
 	cfg.Autostart = instAuto
 	saveSettings()
@@ -96,6 +99,12 @@ func startInstall() {
 		os.Remove(res)
 		exe, _ := os.Executable()
 		args := fmt.Sprintf(`-install-do -dir "%s" -startmenu=%t -desktop=%t -autorun=%t -parent %d -result "%s"`, dir, menu, desk, auto, os.Getpid(), res)
+		time.AfterFunc(6*time.Second, func() {
+			if instBusy && instPage == 4 {
+				instNote = "Waiting for the Windows permission prompt. Check the taskbar, then choose Yes."
+				contentDirty = true
+			}
+		})
 		if r := sys(pShellExecuteW, 0, wp("runas"), wp(exe), wp(args), 0, 1); r <= 32 {
 			instErr = "Windows permission was not granted, so nothing was installed."
 			sys(pPostMessageW, mainWnd, wmInstDone, 0, 0)
@@ -240,7 +249,11 @@ func layoutInstall() {
 		layoutSetupBody()
 	case 4:
 		addText("Installing…", sL, 26, sR, 62, fHead, cText, 0)
-		addText("Approve the Windows permission prompt to continue.", sL, 62, sR, 86, fBody, cDim, 0)
+		note := "Approve the Windows permission prompt to continue."
+		if instNote != "" {
+			note = instNote
+		}
+		addText(note, sL, 62, sR, 86, fBody, cDim, 0)
 		addPill(sL, 190, sR, 198, 4, neutralRGB(), 0.12)
 		w := (sR - sL) * 35 / 100
 		off := int(time.Now().UnixMilli()/8) % (sR - sL)
@@ -293,4 +306,9 @@ func layoutInstall() {
 			addPill(sL+i*16+4, 442, sL+i*16+10, 448, 3, neutralRGB(), 0.3)
 		}
 	}
+}
+
+// notTopmost drops the always-on-top flag so other windows can appear above the wizard.
+func notTopmost() {
+	sys(pSetWindowPos, mainWnd, ^uintptr(1), 0, 0, 0, 0, swpNoMove|swpNoSize|swpNoActivate) // HWND_NOTOPMOST = -2
 }

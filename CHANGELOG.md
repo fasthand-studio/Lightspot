@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.0.2
+
+- Install wizard is no longer always-on-top, so the Windows permission prompt can never hide behind it; it also tells you when the prompt is still pending
+
 ## 1.0.1
 
 - Right-click an app result and choose **Uninstall**: Store apps are removed after a confirmation, classic apps run their own uninstaller (or open Settings > Installed apps if none is found)
